@@ -93,7 +93,7 @@ ui <- navbarPage(
                    strong("Were the last few years unusual?"),
                    p(class = "text-muted small mb-0", "Statistics > Compare Two Time Periods")
                  ))
-                 #need to add additional cards with data sources, names, etc
+  
                )
              )
            ),
@@ -104,10 +104,11 @@ ui <- navbarPage(
                card_header(strong("Data Sources")),
                card_body(
                  p(strong("NASA POWER"), "daily point data, modeled from satellite and reanalysis products (grid-cell estimates)"),
-                 p(strong("NOAA GHCN-Daily"), "weather station observations, quality-flagged values removed"),
-                 p(strong("U.S. Census Gazetteer"), "city names and coordinates"),
+                 p(strong("NOAA GHCN-Daily"), "weather station observations, quality-flagged values removed. Stations were chosen 
+                   within 25 km of each urban area center, with at least 90% complete temperature records, preferring Weather Service stations."),                 
+                 p(strong("U.S. Census Gazetteer"), "urban area names and coordinates"),
                  p(class = "text-muted small mb-0",
-                   paste0("Coverage: 48 cities from across the United States, January 1990 to October 2026. Date pulled ",
+                   paste0("Coverage: 48 urban areas from across the United States, January 1990 to October 2026. Date pulled ",
                           data_date, "."))
                )
              ),
@@ -151,8 +152,7 @@ ui <- navbarPage(
                  numericInput("year_from", "From", value = 1990, min = 1990, max = 2026), #start of data
                  numericInput("year_to", "To", value = 2026, min = 1990, max = 2026) #change to whatever our end year is
                ),
-               checkboxInput("smooth", "Show trend line", value = FALSE),
-               actionButton("button", "Submit")
+               checkboxInput("smooth", "Show trend line", value = FALSE)
                
              ),
              
@@ -163,6 +163,11 @@ ui <- navbarPage(
                  col_widths = c(6, 6),
                  card(
                    card_header("Map: Prashant (Role 2)"),
+                   p(class = "small text-muted mb-0",
+                     "Each city's NOAA station is within 25 km 
+                     of the urban area center and has at least 90% of 
+                     daily temperatures recorded since 1990. 
+                     Weather Service stations were chosen first when available."),
                    #use leafletOutput("map") instead if the map uses leaflet
                    leafletOutput("map", height = "300px")
                  ),
@@ -415,6 +420,23 @@ server <- function(input, output, session) {
         addPolylines(lng = c(df$LON[i], df$station_long[i]),
                      lat = c(df$LAT[i], df$station_lat[i]),
                      color = "#555555", weight = 2, dashArray = "5,5")
+      for (i in seq_len(nrow(df))) {
+        m <- m |>
+          addPolylines(lng = c(df$LON[i], df$station_long[i]),
+                       lat = c(df$LAT[i], df$station_lat[i]),
+                       color = "#555555", weight = 2, dashArray = "5,5") |>
+          #distance label at the middle of the line
+          addLabelOnlyMarkers(lng = (df$LON[i] + df$station_long[i]) / 2,
+                              lat = (df$LAT[i] + df$station_lat[i]) / 2,
+                              label = sprintf("%.1f km", df$dist_km[i]),
+                              labelOptions = labelOptions(noHide = TRUE, textOnly = TRUE,
+                                                          direction = "center",
+                                                          style = list("color" = "#333333",
+                                                                       "background-color" = "rgba(255, 255, 255, 0.85)",
+                                                                       "padding" = "1px 5px",
+                                                                       "border-radius" = "3px",
+                                                                       "font-size" = "11px")))
+      }
     }
     
     m |>
