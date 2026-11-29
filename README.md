@@ -79,5 +79,5 @@ Set up the shinyapps.io account with `rsconnect::setAccountInfo()` in the consol
 - NOAA daily mean is (TMAX + TMIN) / 2. NASA POWER daily mean is its own 24-hour average (T2M). This difference is part of the satellite vs. station gap.
 - Precipitation is NOAA only.
 - Anomalies, heat-wave thresholds, and normals use 1991 to 2020, the current 30-year climate normal period (WMO, NOAA).
-- Heat-wave day: part of a run of 2 or more days with daily max above that city's 1991 to 2020 90th percentile.
+- Heat-wave day: part of a run of 2 or more days with daily max above that city's 1991 to 2020 90th percentile (NOAA).
 - Degree days use a base of 18.3 °C (65 °F), (EIA, NWS).
