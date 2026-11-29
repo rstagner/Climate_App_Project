@@ -30,7 +30,7 @@ Coverage: 48 cities (12 per Census region), January 1, 1990 to October 31, 2026.
 
 ## How to rebuild the data
 
-Run from the project root (open `Climate_App_Project.Rproj` first so paths work). The Census API pull needs a key saved in `.Renviron` as `CENSUS_API_KEY`. Never put the key in a script.
+Run from the project root. The Census API pull needs a key saved in `.Renviron` as `CENSUS_API_KEY`. Never put the key in a script.
 
 **1. Cities**
 
